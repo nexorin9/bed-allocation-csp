@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>住院床位管理看板</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🏥 住院床位多约束智能分配与跨科协调系统</h1>
+      <p class="subtitle">Bed Allocation CP-SAT Dashboard</p>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="beds">床位状态</button>
+      <button class="tab" data-tab="patients">待分配患者</button>
+      <button class="tab" data-tab="solve">求解器</button>
+      <button class="tab" data-tab="gantt">甘特图</button>
+      <button class="tab" data-tab="history">历史记录</button>
+    </nav>
+
+    <!-- 床位状态看板 -->
+    <section id="beds-tab" class="tab-content active">
+      <h2>各科室床位状态</h2>
+      <div class="controls">
+        <button id="refresh-beds" class="btn">🔄 刷新</button>
+        <span id="last-update" class="timestamp"></span>
+      </div>
+      <div id="beds-grid" class="beds-grid">
+        <div class="loading">加载中...</div>
+      </div>
+    </section>
+
+    <!-- 待分配患者 -->
+    <section id="patients-tab" class="tab-content">
+      <h2>待分配患者列表</h2>
+      <div class="controls">
+        <button id="refresh-patients" class="btn">🔄 刷新</button>
+      </div>
+      <div id="patients-table-container">
+        <table id="patients-table" class="data-table">
+          <thead>
+            <tr>
+              <th>患者ID</th>
+              <th>性别</th>
+              <th>年龄</th>
+              <th>科室</th>
+              <th>诊断</th>
+              <th>优先级</th>
+              <th>护理级别</th>
+              <th>会诊科室</th>
+              <th>期望日期</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="9" class="loading">加载中...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 求解器 -->
+    <section id="solve-tab" class="tab-content">
+      <h2>床位分配求解</h2>
+      <div class="solve-form">
+        <div class="form-group">
+          <label>患者数据文件：</label>
+          <input type="text" id="patients-file" value="data/test_patients.csv" readonly>
+        </div>
+        <div class="form-group">
+          <label>床位数据文件：</label>
+          <input type="text" id="beds-file" value="data/test_beds.csv" readonly>
+        </div>
+        <div class="form-group">
+          <label>约束配置：</label>
+          <input type="text" id="constraints-file" value="data/test_constraints.json" readonly>
+        </div>
+        <div class="form-group">
+          <label>超时时间（秒）：</label>
+          <input type="number" id="timeout" value="30" min="5" max="120">
+        </div>
+        <button id="run-solve" class="btn btn-primary">▶ 运行求解</button>
+      </div>
+      <div id="solve-result" class="result-area">
+        <p class="hint">点击"运行求解"开始床位分配</p>
+      </div>
+    </section>
+
+    <!-- 甘特图 -->
+    <section id="gantt-tab" class="tab-content">
+      <h2>床位分配甘特图</h2>
+      <div class="controls">
+        <button id="refresh-gantt" class="btn">🔄 刷新</button>
+      </div>
+      <div id="gantt-container">
+        <p class="hint">甘特图将显示各科室床位分配情况</p>
+      </div>
+    </section>
+
+    <!-- 历史记录 -->
+    <section id="history-tab" class="tab-content">
+      <h2>求解历史记录</h2>
+      <div id="history-list">
+        <p class="hint">暂无历史记录</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>基于 OR-Tools CP-SAT 约束求解器 | 住院床位智能分配系统</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

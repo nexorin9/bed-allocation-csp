@@ -1,0 +1,15 @@
+#住院床位多约束智能分配与跨科协调系统
+#Python 依赖
+
+# OR-Tools CP-SAT solver
+ortools>=9.4.0
+
+# Data handling
+pandas>=2.0.0
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# Logging
+rich>=13.7.0

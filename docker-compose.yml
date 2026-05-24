@@ -1,0 +1,49 @@
+# 住院床位多约束智能分配与跨科协调系统
+# Docker Compose 配置
+
+version: '3.8'
+
+services:
+  # Python CP-SAT 求解器服务
+  solver:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bed-allocation-solver
+    ports:
+      - "8000:8000"
+    volumes:
+      # 挂载数据目录用于外部传入数据
+      - ./data:/app/data:ro
+      # 挂载输出目录用于保存结果
+      - ./output:/app/output
+      # 挂载日志目录
+      - ./logs:/app/logs
+    environment:
+      - PYTHONUNBUFFERED=1
+      - SOLVER_TIMEOUT=60
+      - LOG_LEVEL=INFO
+    networks:
+      - bed-allocation-network
+    restart: unless-stopped
+
+  # Node.js CLI（可选，用于本地开发）
+  cli:
+    image: node:20-slim
+    container_name: bed-allocation-cli
+    working_dir: /app
+    volumes:
+      - ./src/ts:/app
+      - ./data:/app/data:ro
+      - ./output:/app/output
+    command: sh -c "npm install && npm run dev"
+    networks:
+      - bed-allocation-network
+    depends_on:
+      - solver
+    profiles:
+      - dev  # 仅在 dev profile 下启动
+
+networks:
+  bed-allocation-network:
+    driver: bridge

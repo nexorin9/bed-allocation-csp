@@ -1,0 +1,19 @@
+{
+  "hard_constraints": {
+    "must_assign_one_bed": true,
+    "gender_matching": true,
+    "nursing_level_limit": true,
+    "consult_exclusion": true,
+    "single_dept_per_patient": true
+  },
+  "soft_constraints": {
+    "priority_weight": 10.0,
+    "proximity_weight": 5.0,
+    "preferred_dept_weight": 3.0,
+    "floor_penalty": 2.0
+  },
+  "meta": {
+    "version": "1.0",
+    "description": "住院床位分配约束配置"
+  }
+}
